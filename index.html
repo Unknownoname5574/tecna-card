@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║          САЙТ-ВИЗИТКА  ★ [Tecna_5574] ★                      ║
+  ║          Стиль: кибер-гламур Y2K + Frutiger Aero             ║
+  ╚══════════════════════════════════════════════════════════════╝
+
+  ШПАРГАЛКА: ЧТО И ГДЕ МЕНЯТЬ
+  ───────────────────────────
+  • ТЕКСТЫ И ССЫЛКИ — внутри <body>. Ищи комментарии со значком ✏️.
+  • ССЫЛКИ — замени решётку в href="#" на настоящий адрес,
+    например: href="https://github.com/твой-ник"
+  • ЦВЕТА И ШРИФТЫ — в начале блока <style>, раздел «1. ПЕРЕМЕННЫЕ».
+    Поменяешь цвет там — он поменяется на всём сайте.
+  • АВАТАРКА — файл tecna.jpg должен лежать в той же папке, что и index.html.
+    Пока файла нет, вместо фото показывается пиксельная звёздочка.
+  • ТЕЛЕФОН В УВЕДОМЛЕНИИ — фото motorola1.jpg и motorola2.jpg (тоже рядом
+    с index.html). Настройки — в стилях, раздел «14. УВЕДОМЛЕНИЕ».
+  • МУЗЫКА — см. блок «МИНИ-ПЛЕЕР» в разметке.
+  • ШЛЕЙФ ЗА КУРСОРОМ, СЧЁТЧИК — настройки в скрипте в самом конце файла.
+
+  Файл открывается двойным щелчком — никакой установки не нужно.
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Чтобы сайт правильно масштабировался на телефонах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ Название вкладки в браузере -->
+  <title>★ Tecna_5574 ★</title>
+
+  <!-- Цвет верхней панели браузера на телефоне -->
+  <meta name="theme-color" content="#060923">
+
+  <!--
+    ШРИФТЫ из Google Fonts (все три поддерживают кириллицу):
+    • Unbounded      — широкий «футуристичный» шрифт для заголовков (Y2K-вайб)
+    • Manrope        — аккуратный и очень читаемый шрифт для основного текста
+    • Press Start 2P — пиксельный шрифт для бегущей строки, плеера и счётчика
+    Если интернета нет, браузер сам подставит обычный системный шрифт.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Press+Start+2P&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       1. ПЕРЕМЕННЫЕ (настройки дизайна)
+       ----------------------------------------------------------------
+       Здесь собраны все главные цвета, шрифты и размеры.
+       Пример: поменяй --lime на #ff4fd8 — и все салатовые акценты
+       станут розовыми.
+       ================================================================ */
+    :root {
+      color-scheme: dark;       /* подсказка браузеру: у сайта тёмная тема */
+
+      /* --- Фон: тёмно-синяя «ночь» --- */
+      --bg-deep:      #060923;
+      --bg-mid:       #0d1040;
+
+      /* --- Палитра Текны --- */
+      --violet:       #a855ff;  /* неоново-фиолетовый — главный акцент */
+      --violet-deep:  #6a2ff0;  /* насыщенный фиолетовый */
+      --lilac:        #d9c2ff;  /* сиреневый */
+      --electric:     #36d6ff;  /* ярко-голубой «электрик» */
+      --lime:         #c4ff3a;  /* кислотно-салатовый акцент (как наряд Текны) */
+      --pink:         #ff6fb8;  /* розовый — для телефона-раскладушки */
+
+      /* --- Серебристый хром --- */
+      --chrome-light: #ffffff;
+      --chrome-mid:   #c9cce0;
+      --chrome-dark:  #8d91ad;
+
+      /* --- Цвета текста --- */
+      --text:         #eef0ff;  /* основной текст — почти белый, хорошо читается на тёмном */
+      --text-muted:   #aab0dc;  /* второстепенный текст */
+
+      /* --- Стеклянные панели с неоновой обводкой --- */
+      --glass-bg:     rgba(24, 20, 78, 0.5);      /* тёмное полупрозрачное стекло */
+      --glass-border: rgba(168, 85, 255, 0.55);   /* неоновая фиолетовая кромка */
+      --neon-glow:    0 0 22px rgba(168, 85, 255, 0.22), 0 14px 40px rgba(0, 0, 0, 0.35);
+
+      /* --- Скругления углов --- */
+      --radius-lg: 20px;   /* большие карточки */
+      --radius-md: 12px;   /* окна и панели */
+
+      /* --- Шрифты (второй в списке — запасной) --- */
+      --font-display: "Unbounded", "Segoe UI", sans-serif;
+      --font-body:    "Manrope", "Segoe UI", sans-serif;
+      --font-pixel:   "Press Start 2P", "Courier New", monospace;
+
+      /* --- Максимальная ширина контента --- */
+      --container: 760px;
+    }
+
+
+    /* ================================================================
+       2. БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ
+       ================================================================ */
+
+    /* Размеры элементов считаются вместе с рамкой и отступами — так проще верстать */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--violet) var(--bg-deep); /* фиолетовая полоса прокрутки */
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+
+      /* Фон: тёмно-синяя ночь + мягкие неоновые «облака» света */
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(900px 600px at 12% -10%, rgba(168, 85, 255, 0.35), transparent 60%),
+        radial-gradient(800px 600px at 105% 15%, rgba(54, 214, 255, 0.2), transparent 60%),
+        radial-gradient(1000px 500px at 50% 115%, rgba(106, 47, 240, 0.45), transparent 60%),
+        linear-gradient(180deg, #060923 0%, #0b0e36 55%, #150a3e 100%);
+      background-attachment: fixed; /* фон не прокручивается вместе со страницей */
+    }
+
+    /* Цвет выделения текста мышкой */
+    ::selection { background: var(--violet); color: #fff; }
+
+    /* Обводка при навигации с клавиатуры (клавиша Tab) — важно для доступности */
+    :focus-visible {
+      outline: 2px solid var(--electric);
+      outline-offset: 3px;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* Скрытый «склад» SVG-иконок (пиксельная звёздочка) */
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    /* Пиксельная звёздочка — используется в заголовках, на фоне и в шлейфе курсора.
+       crispEdges = чёткие «квадратные» пиксели без размытия */
+    .px-star {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+      flex: none;
+    }
+
+
+    /* ================================================================
+       3. ФОН: звёзды, кибер-сетка, блики и пузыри
+       ----------------------------------------------------------------
+       Всё это лежит в <div class="sky"> и не мешает кликать.
+       Хочешь спокойнее — удали лишние элементы из разметки.
+       ================================================================ */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none; /* фон не перехватывает клики */
+      overflow: hidden;
+    }
+
+    /* Звёздное небо: крошечные точки, нарисованные градиентами.
+       Узор 320×320px повторяется по всему экрану. */
+    .sky__stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.6;
+      background-image:
+        radial-gradient(circle at 20px 30px,   #fff    0 1px, transparent 1.5px),
+        radial-gradient(circle at 120px 80px,  #d9c2ff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 200px 160px, #fff    0 1.5px, transparent 2px),
+        radial-gradient(circle at 60px 210px,  #36d6ff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 260px 40px,  #fff    0 1px, transparent 1.5px),
+        radial-gradient(circle at 300px 250px, #d9c2ff 0 1.5px, transparent 2px),
+        radial-gradient(circle at 160px 290px, #fff    0 1px, transparent 1.5px);
+      background-size: 320px 320px;
+      /* звёзды плавно исчезают к низу экрана, где начинается сетка */
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 85%);
+              mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 85%);
+    }
+
+    /* Кибер-сетка «пол» внизу экрана (уходит в перспективу) */
+    .sky__grid {
+      position: absolute;
+      left: -50%;
+      right: -50%;
+      bottom: 0;
+      height: 50vh;
+      opacity: 0.55;
+      background-image:
+        linear-gradient(rgba(168, 85, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 214, 255, 0.3) 1px, transparent 1px);
+      background-size: 56px 56px;               /* размер клетки */
+      transform: perspective(320px) rotateX(58deg);
+      transform-origin: 50% 100%;
+      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+              mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    }
+
+    /* Блик-сияние: крестик из двух лучей и светящийся центр */
+    .glint {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 2px, rgba(168, 85, 255, 0.35) 4px, transparent 14px);
+      animation: glint 6s ease-in-out infinite;
+    }
+
+    .glint::before,
+    .glint::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .glint::before { width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent); }
+    .glint::after  { width: 2px; height: 100%; background: linear-gradient(180deg, transparent, #fff, transparent); }
+
+    /* Положение и размер каждого блика */
+    .glint--1 { top: 12%; left: 10%; }
+    .glint--2 { top: 28%; right: 9%;  width: 30px; height: 30px; animation-delay: -2s; }
+    .glint--3 { top: 68%; right: 20%; width: 36px; height: 36px; animation-delay: -4s; }
+
+    /* Блик медленно «дышит» */
+    @keyframes glint {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50%      { opacity: 1;    transform: scale(1.05); }
+    }
+
+    /* Неподвижные пиксельные звёздочки на фоне */
+    .px-deco { position: absolute; opacity: 0.7; }
+    .px-deco--1 { top: 22%; left: 18%; width: 14px; height: 14px; color: var(--lime); }
+    .px-deco--2 { top: 46%; right: 13%; width: 10px; height: 10px; color: var(--electric); }
+    .px-deco--3 { top: 80%; left: 9%;  width: 12px; height: 12px; color: var(--lilac); }
+    .px-deco--4 { top: 8%;  right: 30%; width: 8px;  height: 8px;  color: var(--lime); }
+
+    /* Стеклянные пузыри Frutiger Aero */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%,
+        rgba(255, 255, 255, 0.7) 0 5%,
+        rgba(255, 255, 255, 0.1) 22%,
+        rgba(168, 85, 255, 0.08) 60%,
+        rgba(217, 194, 255, 0.25) 100%);
+      border: 1px solid rgba(217, 194, 255, 0.3);
+      box-shadow: inset -8px -10px 30px rgba(54, 214, 255, 0.12);
+      animation: float 20s ease-in-out infinite alternate;
+    }
+    .bubble--1 { width: 160px; height: 160px; top: 55%; right: -40px; }
+    .bubble--2 { width: 90px;  height: 90px;  bottom: 8%; left: 5%; animation-duration: 26s; }
+
+    /* Плавное покачивание вверх-вниз */
+    @keyframes float {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-30px); }
+    }
+
+
+    /* ================================================================
+       4. КОНТЕЙНЕР — центральная колонка, в которой лежит весь сайт
+       ================================================================ */
+    .page {
+      position: relative;
+      z-index: 1; /* контент поверх фона */
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+
+
+    /* ================================================================
+       5. ОКНО В СТИЛЕ WINDOWS XP
+       ----------------------------------------------------------------
+       .xp-window   — рамка окна (стекло + неоновая обводка)
+       .xp-titlebar — синяя-фиолетовая глянцевая строка заголовка
+       .xp-btn      — кнопочки «свернуть / развернуть / закрыть»
+       Используется в шапке и в «системном сообщении».
+       ================================================================ */
+    .xp-window {
+      overflow: hidden;
+      border-radius: 10px 10px var(--radius-md) var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--neon-glow);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+              backdrop-filter: blur(14px) saturate(140%);
+    }
+
+    .xp-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 30px;
+      padding: 0 5px 0 12px;
+      color: #fff;
+      font: 700 13px/1 var(--font-body);
+      text-shadow: 1px 1px 0 rgba(30, 0, 80, 0.6);
+      /* Два слоя: сверху глянец, снизу перелив фиолетовый → голубой */
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 55%, rgba(0, 0, 0, 0.18) 100%),
+        linear-gradient(90deg, var(--violet-deep) 0%, #4b3ff0 60%, #1f8fe0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .xp-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .xp-controls {
+      display: flex;
+      gap: 3px;
+    }
+
+    .xp-btn {
+      display: grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #fff;
+      font: 700 12px/1 var(--font-body);
+      background: linear-gradient(180deg, #9d7bff, #5b35e0);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Кнопка «закрыть» — розовая (в оригинальной XP она была красной) */
+    .xp-btn--close { background: linear-gradient(180deg, #ff9ccd, #e2387f); }
+
+    /* Если кнопка окна настоящая (тег <button>), у неё курсор-рука */
+    button.xp-btn { padding: 0; cursor: pointer; }
+    button.xp-btn:hover { filter: brightness(1.12); }
+
+
+    /* ================================================================
+       6. ГЛЯНЦЕВЫЕ АКВА-КНОПКИ
+       ----------------------------------------------------------------
+       Базовый класс .aqua-btn + цветовой вариант:
+         .aqua-btn--violet   — фиолетовая
+         .aqua-btn--electric — ярко-голубая
+         .aqua-btn--lime     — салатовая
+         .aqua-btn--chrome   — серебристая
+       Маленький размер: добавь класс .aqua-btn--sm
+       ================================================================ */
+    .aqua-btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;            /* форма «таблетки» */
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font: 700 15px/1 var(--font-body);
+      text-decoration: none;           /* убираем подчёркивание у ссылок */
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Глянцевый блик в верхней половине кнопки */
+    .aqua-btn::before {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 2px;
+      height: 50%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.08));
+      pointer-events: none;
+    }
+
+    /* Голографический перелив: полоса света пробегает по кнопке при наведении */
+    .aqua-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -70%;
+      width: 55%;
+      transform: skewX(-20deg);
+      background: linear-gradient(105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.5) 35%,
+        rgba(196, 255, 58, 0.35) 50%,
+        rgba(54, 214, 255, 0.45) 65%,
+        transparent 100%);
+      pointer-events: none;
+    }
+
+    .aqua-btn:hover::after {
+      left: 130%;
+      transition: left 0.75s ease; /* скорость перелива */
+    }
+
+    /* Иконка и текст — поверх бликов */
+    .aqua-btn > * { position: relative; z-index: 1; }
+
+    .aqua-btn svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    /* При наведении кнопка чуть приподнимается */
+    .aqua-btn:hover  { transform: translateY(-2px); }
+    .aqua-btn:active { transform: translateY(0); }
+
+    /* --- Фиолетовая --- */
+    .aqua-btn--violet {
+      color: #ffffff;
+      text-shadow: 0 1px 1px rgba(40, 0, 100, 0.5);
+      background: linear-gradient(180deg, #6a24e0 0%, #8b45ff 50%, #c99bff 100%);
+      box-shadow: 0 0 18px rgba(168, 85, 255, 0.45), inset 0 -2px 6px rgba(255, 255, 255, 0.3);
+    }
+    .aqua-btn--violet:hover { box-shadow: 0 0 28px rgba(168, 85, 255, 0.7), inset 0 -2px 6px rgba(255, 255, 255, 0.3); }
+
+    /* --- Ярко-голубая (электрик) --- */
+    .aqua-btn--electric {
+      color: #04203a;
+      background: linear-gradient(180deg, #0b8fd8 0%, #2ec5ff 50%, #a5f0ff 100%);
+      box-shadow: 0 0 18px rgba(54, 214, 255, 0.4), inset 0 -2px 6px rgba(255, 255, 255, 0.35);
+    }
+    .aqua-btn--electric:hover { box-shadow: 0 0 28px rgba(54, 214, 255, 0.7), inset 0 -2px 6px rgba(255, 255, 255, 0.35); }
+
+    /* --- Кислотно-салатовая --- */
+    .aqua-btn--lime {
+      color: #1c2a00;
+      background: linear-gradient(180deg, #6fbf00 0%, #a8f028 50%, #e4ff9a 100%);
+      box-shadow: 0 0 18px rgba(196, 255, 58, 0.35), inset 0 -2px 6px rgba(255, 255, 255, 0.35);
+    }
+    .aqua-btn--lime:hover { box-shadow: 0 0 28px rgba(196, 255, 58, 0.6), inset 0 -2px 6px rgba(255, 255, 255, 0.35); }
+
+    /* --- Серебристая (хром) --- */
+    .aqua-btn--chrome {
+      color: #1a1640;
+      background: linear-gradient(180deg, #9ea3bb 0%, #d9dcea 50%, #ffffff 100%);
+      box-shadow: 0 0 18px rgba(201, 204, 224, 0.3), inset 0 -2px 6px rgba(255, 255, 255, 0.6);
+    }
+    .aqua-btn--chrome:hover { box-shadow: 0 0 28px rgba(201, 204, 224, 0.55), inset 0 -2px 6px rgba(255, 255, 255, 0.6); }
+
+    /* --- Маленький размер (для шапки) --- */
+    .aqua-btn--sm {
+      height: 32px;
+      padding: 0 14px;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+
+    /* ================================================================
+       7. ШАПКА — окно старого мессенджера
+       ================================================================ */
+    .messenger__body {
+      /* Сетка из трёх частей: статус | бегущая строка | кнопка */
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "status marquee button";
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+    }
+
+    /* Цветочек в заголовке окна, как у старых мессенджеров */
+    .xp-title__icon { color: var(--lime); font-size: 15px; }
+
+    /* Статус «В сети» */
+    .status {
+      grid-area: status;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Неоново-зелёный индикатор — мягко пульсирует */
+    .status__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime), 0 0 0 3px rgba(196, 255, 58, 0.18);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px var(--lime), 0 0 0 3px rgba(196, 255, 58, 0.18); }
+      50%      { box-shadow: 0 0 14px var(--lime), 0 0 0 6px rgba(196, 255, 58, 0.04); }
+    }
+
+    /* --- Бегущая строка ---
+       Старый тег <marquee> устарел, поэтому делаем то же самое на CSS:
+       текст повторён дважды и плавно едет влево по кругу. */
+    .marquee {
+      grid-area: marquee;
+      display: flex;
+      align-items: center;
+      height: 30px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: rgba(3, 5, 18, 0.75);   /* тёмное «табло» */
+      border: 1px solid rgba(54, 214, 255, 0.25);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+      /* края табло плавно растворяются */
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite; /* 26s — скорость: больше число = медленнее */
+    }
+
+    /* Наведи мышку — строка остановится, чтобы её было удобно прочитать */
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+
+    .marquee__text {
+      padding-right: 48px;                /* расстояние между повторами текста */
+      white-space: nowrap;
+      font: 10px/1 var(--font-pixel);
+      color: var(--electric);
+      text-shadow: 0 0 6px rgba(54, 214, 255, 0.7);
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .messenger .aqua-btn { grid-area: button; }
+
+
+    /* ================================================================
+       8. ПРОФИЛЬ — аватарка, никнейм, системное сообщение
+       ================================================================ */
+    .profile {
+      padding: 60px 0 0;
+      text-align: center;
+    }
+
+    /* --- Аватарка в серебристо-фиолетовой глянцевой рамке --- */
+    .avatar {
+      /*
+        НАСТРОЙКА КАДРА ФОТО:
+        --zoom     — во сколько раз увеличить фото (1 = показать целиком)
+        --focus-x  — куда «целиться» по горизонтали (0% слева … 100% справа)
+        --focus-y  — куда «целиться» по вертикали   (0% сверху … 100% снизу)
+        Сейчас кадр приближен к лицу Текны. Если поставишь другое фото —
+        начни с --zoom: 1 и подбирай значения.
+      */
+      --zoom: 1.8;
+      --focus-x: 90%;
+      --focus-y: 7%;
+
+      position: relative;
+      width: 172px;
+      height: 172px;
+      margin: 0 auto;
+      padding: 6px;                     /* толщина рамки */
+      border-radius: 50%;
+      /* Рамка переливается: серебро → фиолетовый → серебро */
+      background: conic-gradient(from 200deg,
+        #ffffff, #b9bdd6 12%, #a855ff 28%, #e9eaf5 45%, #7b45f5 62%, #cfd2e6 78%, #ffffff);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.6),
+        0 0 24px rgba(168, 85, 255, 0.55),
+        0 0 60px rgba(54, 214, 255, 0.25);
+    }
+
+    .avatar__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;                 /* обрезаем фото по кругу */
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: radial-gradient(circle at 50% 40%, #3b2a8a, #120c3a);
+    }
+
+    /* Заглушка (пиксельная звёздочка). Видна, только если фото не загрузилось */
+    .avatar__placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+    }
+    .avatar__placeholder .px-star { width: 44px; height: 44px; filter: drop-shadow(0 0 8px var(--lime)); }
+
+    .avatar img {
+      position: relative;               /* фото лежит поверх заглушки */
+      width: 100%;
+      height: 100%;
+      object-fit: cover;                /* фото заполняет круг без искажений */
+      transform: scale(var(--zoom));
+      transform-origin: var(--focus-x) var(--focus-y);
+    }
+
+    /* Стеклянный блик поверх фото */
+    .avatar::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(120% 80% at 30% 0%,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.1) 40%,
+        transparent 55%);
+      pointer-events: none;
+    }
+
+    /* --- Никнейм с переливающимся градиентом и неоновым свечением --- */
+    .nickname {
+      margin: 30px 0 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 5.4vw, 36px);  /* размер подстраивается под экран */
+      line-height: 1.2;
+      /* Градиент вдвое шире текста и медленно «едет» — так получается перелив */
+      background: linear-gradient(90deg, #b66bff, #36d6ff, #e0c8ff, #8a4dff, #b66bff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+              background-clip: text;
+      color: transparent;
+      /* Неоновое свечение (обычный text-shadow с градиентным текстом не работает) */
+      filter: drop-shadow(0 0 10px rgba(168, 85, 255, 0.55)) drop-shadow(0 0 2px rgba(54, 214, 255, 0.6));
+      animation: shimmer 8s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% 0; }
+    }
+
+    /* Звёздочки вокруг ника — салатовые */
+    .nickname .star {
+      -webkit-text-fill-color: var(--lime);
+      color: var(--lime);
+      font-size: 0.65em;
+      vertical-align: 0.2em;
+    }
+
+    /* --- Статус-цитата в виде «системного сообщения» --- */
+    .sys-msg {
+      max-width: 460px;
+      margin: 24px auto 0;
+      text-align: left;
+    }
+
+    .sys-msg .xp-titlebar {
+      height: 26px;
+      font-size: 12px;
+    }
+
+    .sys-msg .xp-btn {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+    }
+
+    .sys-msg__body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    /* Круглый значок «i», как в окнах Windows */
+    .sys-msg__icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font: 700 15px/1 Georgia, serif;
+      color: #fff;
+      background: radial-gradient(circle at 35% 30%, #a8ecff, #1e8fe0 60%, #0b5bb0);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 10px rgba(54, 214, 255, 0.5);
+    }
+
+    .sys-msg__text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+
+    /* ================================================================
+       9. СЕКЦИИ И ЗАГОЛОВКИ
+       ================================================================ */
+    .section { margin-top: 60px; }
+
+    /* Заголовок секции: пиксельная звёздочка + текст + неоновая линия до края */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lilac);
+    }
+
+    .section-title .px-star {
+      color: var(--lime);
+      filter: drop-shadow(0 0 4px var(--lime));
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--violet), var(--electric) 40%, transparent);
+      box-shadow: 0 0 6px rgba(168, 85, 255, 0.6);
+    }
+
+
+    /* ================================================================
+       10. СТЕКЛЯННЫЕ КАРТОЧКИ «ОБО МНЕ» (сетка 2×2)
+       ================================================================ */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* две колонки одинаковой ширины */
+      gap: 20px;                             /* расстояние между карточками */
+    }
+
+    /* Тёмное стекло с неоновой обводкой */
+    .glass {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neon-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+              backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    /* Глянцевое отражение в верхней части стекла */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 55% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* Содержимое карточки лежит поверх отражения */
+    .glass > * { position: relative; }
+
+    .card {
+      padding: 28px 26px;               /* много воздуха внутри */
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* При наведении обводка становится голубой и ярче светится */
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(54, 214, 255, 0.7);
+      box-shadow: 0 0 30px rgba(54, 214, 255, 0.25), 0 16px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Круглый глянцевый «пузырь» с эмодзи */
+    .card__icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 22px;
+      background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.85) 0 12%, var(--violet) 55%, var(--violet-deep) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 14px rgba(168, 85, 255, 0.5), inset 0 -3px 6px rgba(54, 214, 255, 0.4);
+    }
+
+    .card__title {
+      margin: 18px 0 8px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--electric);
+    }
+
+    .card__text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+
+    /* ================================================================
+       11. ССЫЛКИ — крупные глянцевые кнопки (сетка 2×2)
+       ================================================================ */
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .links .aqua-btn {
+      height: 64px;         /* крупные кнопки */
+      font-size: 16px;
+    }
+
+    .links .aqua-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+
+    /* ================================================================
+       12. МИНИ-ПЛЕЕР в стиле старых mp3-плееров (Winamp)
+       ----------------------------------------------------------------
+       На широких экранах висит в правом нижнем углу.
+       На экранах уже 1340px встаёт в конец страницы, чтобы не
+       перекрывать карточки (см. раздел «Адаптивность»).
+       ================================================================ */
+    .player {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      width: 264px;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 255, 0.55);
+      /* «металлический» тёмный корпус */
+      background: linear-gradient(180deg, #2a2d58 0%, #1a1c3e 40%, #111330 100%);
+      box-shadow: 0 0 22px rgba(168, 85, 255, 0.3), 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Тонкая полоска-заголовок с пиксельным текстом */
+    .player__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px 6px 10px;
+      font: 8px/1 var(--font-pixel);
+      color: var(--lilac);
+      letter-spacing: 0.05em;
+      background: linear-gradient(90deg, rgba(168, 85, 255, 0.35), rgba(54, 214, 255, 0.15));
+      border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    }
+
+    .player__bar-btns { display: flex; gap: 3px; }
+    .player__bar-btns span {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #d9dcea, #8d91ad);
+    }
+
+    /* Чёрный «ЖК-экран» */
+    .player__lcd {
+      margin: 10px 10px 0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #03050d;
+      border: 1px solid #000;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .lcd__row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Время трека */
+    .lcd__time {
+      flex: none;
+      font: 13px/1 var(--font-pixel);
+      color: var(--lime);
+      text-shadow: 0 0 6px rgba(196, 255, 58, 0.8);
+    }
+
+    /* Окошко с названием трека. Во время игры название бежит по кругу */
+    .lcd__ticker {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .lcd__ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      font: 8px/1.4 var(--font-pixel);
+      color: var(--electric);
+      text-shadow: 0 0 4px rgba(54, 214, 255, 0.7);
+    }
+
+    .player.is-playing .lcd__ticker-text {
+      padding-left: 100%;
+      animation: ticker 9s linear infinite;
+    }
+
+    @keyframes ticker {
+      to { transform: translateX(-100%); }
+    }
+
+    /* Эквалайзер: 12 столбиков. Высоту во время игры меняет скрипт.
+       Цвет зависит от высоты: снизу салатовый, выше голубой, на пике фиолетовый */
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 26px;
+      margin-top: 8px;
+    }
+
+    .eq span {
+      flex: 1;
+      height: 12%;                     /* высота в покое */
+      border-radius: 1px;
+      background: linear-gradient(to top, var(--lime), var(--electric) 55%, var(--violet));
+      background-size: 100% 26px;      /* = высоте .eq, чтобы цвет зависел от высоты */
+      background-position: bottom;
+      transition: height 0.14s ease;
+    }
+
+    /* Нижний ряд: кнопка Play/Pause и полоса прогресса */
+    .player__controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+    }
+
+    /* Круглая кнопка Play/Pause */
+    .play-btn {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .play-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* Показываем нужную иконку: ▶ когда пауза, ❚❚ когда играет */
+    .play-btn .icon-pause               { display: none; }
+    .player.is-playing .icon-play       { display: none; }
+    .player.is-playing .icon-pause      { display: block; }
+
+    .progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: #03050d;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .progress__fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--electric), var(--violet));
+      box-shadow: 0 0 6px var(--electric);
+    }
+
+
+    /* ================================================================
+       13. ФУТЕР И РЕТРО-СЧЁТЧИК
+       ================================================================ */
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 60px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(168, 85, 255, 0.25);
+      text-align: center;
+    }
+
+    /* Металлическая плашка счётчика */
+    .counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 255, 0.5);
+      background: linear-gradient(180deg, #2b2e58, #15173a);
+      box-shadow: 0 0 16px rgba(168, 85, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .counter__label {
+      font: 8px/1.4 var(--font-pixel);
+      color: var(--lilac);
+      letter-spacing: 0.05em;
+    }
+
+    .counter__digits {
+      display: flex;
+      gap: 3px;
+    }
+
+    /* Одна цифра — «окошко» электронного табло */
+    .digit {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 30px;
+      padding-top: 2px;
+      border-radius: 3px;
+      font: 13px/1 var(--font-pixel);
+      color: var(--lime);
+      text-shadow: 0 0 6px rgba(196, 255, 58, 0.8);
+      background: linear-gradient(180deg, #0a0c1c, #000);
+      border: 1px solid #000;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+
+    /* ================================================================
+       14. УВЕДОМЛЕНИЕ «ДОБАВИТЬ В ДРУЗЬЯ» С ТЕЛЕФОНОМ MOTOROLA RAZR V3
+       ----------------------------------------------------------------
+       Ретро-окно в стиле Windows XP, а в нём — фото телефона:
+         motorola1.jpg — закрытый телефон (берём левый телефон со снимка)
+         motorola2.jpg — открытый телефон (берём правый телефон со снимка)
+       Сначала телефон закрыт и вибрирует, потом раскрывается,
+       и на его экране загорается конверт.
+
+       Состояния переключает скрипт, добавляя классы окну .notify:
+         .is-closed  — телефон сложен
+         .is-buzzing — телефон вибрирует
+       ================================================================ */
+    .notify-dialog {
+      max-width: calc(100% - 24px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+      color: #2b2150;
+    }
+
+    /* Затемнение страницы позади окна */
+    .notify-dialog::backdrop { background: rgba(4, 6, 24, 0.72); }
+
+    /* Окно плавно появляется снизу */
+    .notify-dialog[open] { animation: notify-in 0.3s ease-out; }
+
+    /* Перед закрытием окно плавно исчезает */
+    .notify-dialog.is-hiding {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    @keyframes notify-in {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Само окно — светлое, как системные окна тех лет.
+       Белый фон точно совпадает с белым фоном фотографий,
+       поэтому края снимков не видны. */
+    .notify {
+      background: #ffffff;
+      border-color: rgba(168, 85, 255, 0.8);
+      box-shadow: 0 0 40px rgba(168, 85, 255, 0.45), 0 24px 60px rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: none;
+              backdrop-filter: none;
+    }
+
+    .notify__body {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 20px 26px 22px 18px;
+    }
+
+    /* --- Сцена, на которой стоят оба телефона --- */
+    .razr-stage {
+      --phone-w: 150px;                /* ✏️ размер телефона: меняй только это число */
+      position: relative;
+      flex: none;
+      width: var(--phone-w);
+      aspect-ratio: 160 / 456;         /* пропорции открытого телефона */
+      background: #ffffff;
+    }
+
+    /*
+      Рамка .razr «вырезает» один телефон из снимка, на котором их два.
+      Картинка внутри рамки увеличена и сдвинута так, чтобы в рамку
+      попал только нужный телефон. Числа — это пиксели исходного снимка:
+        --img-w            — ширина всего снимка
+        --crop-x, --crop-y — левый верхний угол нужного телефона
+        --crop-w, --crop-h — ширина и высота нужного телефона
+      Если заменишь фото — подбери эти числа заново.
+    */
+    .razr {
+      position: absolute;
+      overflow: hidden;
+    }
+
+    .razr img {
+      position: absolute;
+      max-width: none;
+      width: calc(100% * var(--img-w) / var(--crop-w));
+      left:  calc(-100% * var(--crop-x) / var(--crop-w));
+      top:   calc(-100% * var(--crop-y) / var(--crop-h));
+    }
+
+    /* Открытый телефон: занимает всю сцену и раскрывается от шарнира */
+    .razr--open {
+      --img-w: 334;
+      --crop-x: 172;
+      --crop-y: 4;
+      --crop-w: 160;
+      --crop-h: 456;
+      inset: 0;
+      clip-path: inset(0 0 0 0);       /* виден целиком */
+      transition: clip-path 0.55s cubic-bezier(0.3, 0.8, 0.3, 1) 0.15s;
+    }
+
+    /* Закрытый телефон: стоит внизу сцены поверх открытого.
+       При открытии его крышка «откидывается» к нам и исчезает */
+    .razr--closed {
+      --img-w: 447;
+      --crop-x: 20;
+      --crop-y: 58;
+      --crop-w: 198;
+      --crop-h: 346;
+      left: 0.75%;
+      bottom: 0;
+      width: 98.5%;
+      aspect-ratio: 198 / 346;
+      transform-origin: 50% 0;         /* поворот вокруг шарнира (верхний край) */
+      transform: perspective(700px) rotateX(-80deg);
+      opacity: 0;
+      transition: transform 0.45s ease-in, opacity 0.45s ease-in;
+    }
+
+    /* Экран открытого телефона: тёмный дисплей с конвертом поверх фото */
+    .razr__screen {
+      position: absolute;
+      left: 22.5%;                     /* положение экрана на фото */
+      top: 11.8%;
+      width: 56.3%;
+      height: 25.4%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 2px;
+      text-align: center;
+      background: radial-gradient(120% 90% at 50% 0%, #2a2380 0%, #0d0f3a 65%, #070922 100%);
+      box-shadow: inset 0 0 10px rgba(54, 214, 255, 0.35);
+      opacity: 1;
+      transition: opacity 0.3s ease 0.65s;
+    }
+
+    /* Блик на стекле экрана */
+    .razr__screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .razr__time {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      right: 0;
+      font: 700 7px/1 var(--font-body);
+      color: var(--lilac);
+    }
+
+    .razr__icon {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--lime);
+      text-shadow: 0 0 8px var(--lime);
+    }
+
+    .razr__label {
+      font: 700 8px/1.2 var(--font-body);
+      color: var(--electric);
+    }
+
+    /* --- Текст уведомления справа от телефона --- */
+    .notify__msg {
+      flex: 1;
+      min-width: 0;
+      max-width: 210px;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.35s ease 0.7s, transform 0.35s ease 0.7s;
+    }
+
+    .notify__title {
+      margin: 0 0 8px;
+      font: 500 16px/1.35 var(--font-display);
+      color: var(--violet-deep);
+    }
+
+    .notify__text {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #4a4470;
+    }
+
+    .notify__msg .aqua-btn {
+      height: 40px;
+      min-width: 110px;
+    }
+
+    /* --- Сложенное состояние (класс .is-closed) --- */
+    .notify.is-closed .razr--open {
+      clip-path: inset(47% 0 53% 0);   /* открытый телефон «спрятан» в шарнире */
+      transition-delay: 0s;
+    }
+
+    .notify.is-closed .razr--closed {
+      transform: none;
+      opacity: 1;
+      transition: transform 0.45s ease-out 0.3s, opacity 0.2s ease 0.3s;
+    }
+
+    .notify.is-closed .razr__screen,
+    .notify.is-closed .notify__msg {
+      opacity: 0;
+      transition-delay: 0s;
+    }
+
+    .notify.is-closed .notify__msg { transform: translateX(-8px); }
+
+    /* --- Вибрация закрытого телефона (класс .is-buzzing) --- */
+    .notify.is-buzzing .razr--closed img { animation: buzz 0.12s linear 4; }
+
+    @keyframes buzz {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-2px) rotate(-1deg); }
+      75%      { transform: translateX(2px) rotate(1deg); }
+    }
+
+    /* --- Маленькие экраны: телефон поменьше --- */
+    @media (max-width: 480px) {
+      .razr-stage    { --phone-w: 108px; }
+      .notify__body  { gap: 14px; padding: 16px 16px 18px 12px; }
+      .notify__title { font-size: 14px; }
+    }
+
+    @media (max-height: 620px) {
+      .razr-stage { --phone-w: 110px; }
+    }
+
+
+    /* ================================================================
+       15. ШЛЕЙФ ИЗ ПИКСЕЛЬНЫХ ЗВЁЗДОЧЕК ЗА КУРСОРОМ
+       ----------------------------------------------------------------
+       Звёздочки создаёт скрипт. Здесь — как они выглядят и исчезают.
+       ================================================================ */
+    .trail-star {
+      position: fixed;
+      z-index: 9999;
+      width: var(--size, 10px);
+      height: var(--size, 10px);
+      pointer-events: none;
+      filter: drop-shadow(0 0 4px currentColor); /* сияние */
+      animation: trail 0.8s ease-out forwards;    /* 0.8s — сколько живёт звёздочка */
+    }
+
+    .trail-star svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+    }
+
+    /* Звёздочка гаснет, уменьшается и чуть падает вниз */
+    @keyframes trail {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      to   { opacity: 0; transform: translate(-50%, 30%) scale(0.3); }
+    }
+
+
+    /* ================================================================
+       16. АДАПТИВНОСТЬ (планшеты и телефоны)
+       ================================================================ */
+
+    /* Экраны уже 1340px: плеер больше не висит в углу, а стоит перед футером */
+    @media (max-width: 1339px) {
+      .player {
+        position: static;
+        margin: 60px auto 0;
+      }
+    }
+
+    /* Телефоны */
+    @media (max-width: 600px) {
+      .page          { padding: 12px 14px 32px; }
+      .profile       { padding-top: 44px; }
+      .section       { margin-top: 48px; }
+      .cards         { grid-template-columns: 1fr; } /* карточки в одну колонку */
+      .links         { grid-template-columns: 1fr; } /* кнопки друг под другом */
+
+      /* В шапке бегущая строка уходит на вторую строчку */
+      .messenger__body {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "status  button"
+          "marquee marquee";
+      }
+
+      .counter { flex-direction: column; gap: 8px; }
+    }
+
+    /* Если в системе включено «уменьшить движение» — отключаем все анимации */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       СКЛАД ИКОНОК: пиксельная звёздочка
+       Нарисована один раз, а дальше используется по всей странице так:
+         <svg class="px-star"><use href="#pixel-star"/></svg>
+       ============================================================ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="pixel-star" viewBox="0 0 7 7">
+      <path d="M3 0h1v2H3zM2 2h3v1H2zM0 3h7v1H0zM2 4h3v1H2zM3 5h1v2H3z"/>
+    </symbol>
+  </svg>
+
+
+  <!-- ============================================================
+       ФОН: звёзды, кибер-сетка, блики, пиксельные звёздочки, пузыри
+       (чистое украшение — на текст и клики не влияет)
+       ============================================================ -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__stars"></div>
+    <div class="sky__grid"></div>
+
+    <span class="glint glint--1"></span>
+    <span class="glint glint--2"></span>
+    <span class="glint glint--3"></span>
+
+    <svg class="px-star px-deco px-deco--1"><use href="#pixel-star"/></svg>
+    <svg class="px-star px-deco px-deco--2"><use href="#pixel-star"/></svg>
+    <svg class="px-star px-deco px-deco--3"><use href="#pixel-star"/></svg>
+    <svg class="px-star px-deco px-deco--4"><use href="#pixel-star"/></svg>
+
+    <span class="bubble bubble--1"></span>
+    <span class="bubble bubble--2"></span>
+  </div>
+
+
+  <!-- Весь видимый сайт лежит в этой центральной колонке -->
+  <div class="page">
+
+    <!-- ============================================================
+         1. ШАПКА — окно старого мессенджера
+         ============================================================ -->
+    <header class="xp-window messenger">
+
+      <!-- Строка заголовка окна -->
+      <div class="xp-titlebar">
+        <!-- ✏️ Название окна -->
+        <span class="xp-title"><span class="xp-title__icon" aria-hidden="true">✿</span> Tecna_5574 · Мессенджер</span>
+        <!-- Декоративные кнопки окна: свернуть / развернуть / закрыть -->
+        <span class="xp-controls" aria-hidden="true">
+          <span class="xp-btn">–</span>
+          <span class="xp-btn">□</span>
+          <span class="xp-btn xp-btn--close">×</span>
+        </span>
+      </div>
+
+      <div class="messenger__body">
+        <!-- Статус с неоново-зелёным индикатором -->
+        <span class="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          В сети
+        </span>
+
+        <!-- Бегущая строка.
+             ✏️ Меняй текст ТОЛЬКО внутри этого <span>.
+             Копию для бесшовного повтора скрипт сделает сам. -->
+        <div class="marquee">
+          <div class="marquee__track">
+            <span class="marquee__text">★ Добро пожаловать в мой кибер-уголок ★ Соединение установлено ★ Приятного сёрфинга по сети ★</span>
+          </div>
+        </div>
+
+        <!-- Кнопка открывает уведомление-телефон (см. блок «УВЕДОМЛЕНИЕ» ниже) -->
+        <button class="aqua-btn aqua-btn--violet aqua-btn--sm" id="friend-btn" type="button">
+          <span aria-hidden="true">+</span>
+          <span>Добавить в друзья</span>
+        </button>
+      </div>
+    </header>
+
+
+    <main>
+
+      <!-- ============================================================
+           2. ПРОФИЛЬ
+           ============================================================ -->
+      <section class="profile">
+        <div class="avatar">
+          <div class="avatar__inner">
+            <!-- Заглушка: видна, пока в папке нет файла tecna.jpg -->
+            <span class="avatar__placeholder" aria-hidden="true">
+              <svg class="px-star"><use href="#pixel-star"/></svg>
+            </span>
+            <!-- ✏️ Аватарка. Файл tecna.jpg должен лежать рядом с index.html.
+                 onerror="this.remove()" — если файла нет, картинка убирается и видна заглушка.
+                 alt — описание картинки для незрячих людей. -->
+            <img src="tecna.jpg" alt="Аватарка Tecna_5574" width="172" height="172" onerror="this.remove()">
+          </div>
+        </div>
+
+        <!-- ✏️ Никнейм. Звёздочки лежат в отдельных <span>, чтобы покрасить их иначе -->
+        <h1 class="nickname">
+          <span class="star" aria-hidden="true">★</span>
+          [Tecna_5574]
+          <span class="star" aria-hidden="true">★</span>
+        </h1>
+
+        <!-- Статус-цитата в виде «системного сообщения» -->
+        <div class="xp-window sys-msg">
+          <div class="xp-titlebar">
+            <span class="xp-title">Системное сообщение</span>
+            <span class="xp-controls" aria-hidden="true">
+              <span class="xp-btn xp-btn--close">×</span>
+            </span>
+          </div>
+          <div class="sys-msg__body">
+            <span class="sys-msg__icon" aria-hidden="true">i</span>
+            <!-- ✏️ Текст статуса -->
+            <p class="sys-msg__text">Начинающий frontend-разработчик, веб-дизайнер и творческая душа</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           3. ОБО МНЕ — 4 карточки в сетке 2×2
+           Каждая карточка устроена одинаково:
+             • card__icon  — эмодзи в круглом «пузыре»
+             • card__title — короткий заголовок
+             • card__text  — описание
+           ============================================================ -->
+      <section class="section" id="about">
+        <h2 class="section-title">
+          <svg class="px-star" aria-hidden="true"><use href="#pixel-star"/></svg>
+          Обо мне
+        </h2>
+
+        <div class="cards">
+
+          <!-- ✏️ Карточка 1 -->
+          <article class="card glass">
+            <div class="card__icon" aria-hidden="true">💻</div>
+            <h3 class="card__title">Code &amp; Study</h3>
+            <p class="card__text">Учусь в институте. Начинающий программист и веб-дизайнер, с интересом погружаюсь во frontend и создание сайтов.</p>
+          </article>
+
+          <!-- ✏️ Карточка 2 -->
+          <article class="card glass">
+            <div class="card__icon" aria-hidden="true">📸</div>
+            <h3 class="card__title">Art &amp; Photo</h3>
+            <p class="card__text">Занимаюсь рисованием и фотографирую природу, пейзажи и интересные детали вокруг.</p>
+          </article>
+
+          <!-- ✏️ Карточка 3 -->
+          <article class="card glass">
+            <div class="card__icon" aria-hidden="true">🌿</div>
+            <h3 class="card__title">Craft &amp; Nature</h3>
+            <p class="card__text">Люблю создавать уют руками: вяжу крючком, плету из бисера и увлекаюсь садоводством.</p>
+          </article>
+
+          <!-- ✏️ Карточка 4 -->
+          <article class="card glass">
+            <div class="card__icon" aria-hidden="true">✨</div>
+            <h3 class="card__title">Beauty &amp; Style</h3>
+            <p class="card__text">Интересуюсь бьюти-индустрией: люблю креативный мейкап и дизайн маникюра.</p>
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           4. ССЫЛКИ — 4 крупные кнопки
+           ✏️ Замени # в href на настоящий адрес.
+           target="_blank" — ссылка открывается в новой вкладке,
+           rel="noopener"  — защита: новая вкладка не получает доступ к твоему сайту.
+           Пример для Telegram:
+             <a class="..." href="https://t.me/твой_ник" target="_blank" rel="noopener">
+           Цвет кнопки меняется классом: aqua-btn--chrome / --violet / --electric / --lime
+           ============================================================ -->
+      <section class="section" id="links">
+        <h2 class="section-title">
+          <svg class="px-star" aria-hidden="true"><use href="#pixel-star"/></svg>
+          Ссылки
+        </h2>
+
+        <nav class="links" aria-label="Мои ссылки">
+
+          <!-- Кнопка GitHub (серебристая) -->
+          <a class="aqua-btn aqua-btn--chrome" href="https://github.com/Unknownoname5574" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- Кнопка «Мой репозиторий» (фиолетовая) -->
+          <a class="aqua-btn aqua-btn--violet" href="https://github.com/Unknownoname5574/tecna-card.git" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>Мой репозиторий</span>
+          </a>
+
+          <!-- Кнопка Telegram (голубая) -->
+          <a class="aqua-btn aqua-btn--electric" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.17 13.3l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.55 2.9c.88-.33 1.65.2 1.39 1.4z"/>
+            </svg>
+            <span>Telegram</span>
+          </a>
+
+          <!-- Кнопка «Плейлист» (салатовая) -->
+          <a class="aqua-btn aqua-btn--lime" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span>Плейлист</span>
+          </a>
+
+        </nav>
+      </section>
+
+    </main>
+
+
+    <!-- ============================================================
+         5а. МИНИ-ПЛЕЕР (в стиле Winamp)
+         Как добавить свою музыку:
+           1) Положи mp3-файл в папку с сайтом, например music.mp3
+           2) Ниже, внутри <audio>, убери символы комментария вокруг строки <source …>
+              и впиши имя своего файла в src="…"
+           3) ✏️ Поменяй название трека и исполнителя
+         Пока файла нет — плеер работает «понарошку»: идёт время,
+         двигается эквалайзер и полоса прогресса.
+         ============================================================ -->
+    <aside class="player" id="player" aria-label="Мини-плеер">
+      <div class="player__bar">
+        <span>♫ МИНИ-ПЛЕЕР</span>
+        <span class="player__bar-btns" aria-hidden="true"><span></span><span></span></span>
+      </div>
+
+      <!-- ЖК-экран -->
+      <div class="player__lcd">
+        <div class="lcd__row">
+          <span class="lcd__time" id="player-time">00:00</span>
+          <div class="lcd__ticker">
+            <!-- ✏️ Название трека и исполнитель -->
+            <span class="lcd__ticker-text">Название трека — Исполнитель</span>
+          </div>
+        </div>
+        <!-- Эквалайзер: 12 столбиков -->
+        <div class="eq" id="eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="player__controls">
+        <button class="aqua-btn aqua-btn--violet play-btn" id="play-btn" type="button" aria-label="Включить музыку">
+          <!-- Иконка «играть» -->
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>
+          </svg>
+          <!-- Иконка «пауза» -->
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1.2"/>
+            <rect x="14" y="5" width="4" height="14" rx="1.2"/>
+          </svg>
+        </button>
+
+        <!-- Полоса прогресса трека -->
+        <div class="progress" aria-hidden="true">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Сам аудиоплеер (он невидимый, им управляет кнопка выше) -->
+      <audio id="audio" preload="none">
+        <!-- <source src="music.mp3" type="audio/mpeg"> -->
+      </audio>
+    </aside>
+
+
+    <!-- ============================================================
+         5б. ФУТЕР с ретро-счётчиком посетителей
+         ============================================================ -->
+    <footer class="footer">
+      <div class="counter">
+        <span class="counter__label">ВЫ ПОСЕТИТЕЛЬ №</span>
+        <!-- Цифры сюда подставляет скрипт в конце файла -->
+        <span class="counter__digits" id="counter" role="img" aria-label="Счётчик посетителей">
+          <span class="digit">0</span><span class="digit">0</span><span class="digit">2</span><span class="digit">0</span><span class="digit">0</span><span class="digit">0</span>
+        </span>
+      </div>
+
+      <!-- ✏️ Подпись в самом низу -->
+      <p class="copyright">© 2026 ★ Tecna_5574</p>
+    </footer>
+
+  </div><!-- /.page -->
+
+
+  <!-- ============================================================
+       УВЕДОМЛЕНИЕ «Добавить в друзья» — ретро-окно с телефоном Motorola RAZR V3
+       Открывается по кнопке в шапке.
+       Закрывается кнопкой OK, крестиком, клавишей Esc или кликом мимо окна.
+       Фото телефона motorola1.jpg (закрытый) и motorola2.jpg (открытый)
+       должны лежать в той же папке, что и index.html.
+       ============================================================ -->
+  <dialog class="notify-dialog" id="friend-dialog" aria-labelledby="notify-title">
+    <div class="xp-window notify is-closed" id="notify">
+
+      <!-- Строка заголовка окна -->
+      <div class="xp-titlebar">
+        <span class="xp-title"><span aria-hidden="true">✉</span> Новое сообщение</span>
+        <span class="xp-controls">
+          <button class="xp-btn xp-btn--close" type="button" data-close aria-label="Закрыть уведомление">×</button>
+        </span>
+      </div>
+
+      <div class="notify__body">
+
+        <!-- Сцена с телефоном (чистое украшение, поэтому aria-hidden) -->
+        <div class="razr-stage" aria-hidden="true">
+
+          <!-- Открытый телефон + конверт на его экране -->
+          <div class="razr razr--open">
+            <img src="motorola2.jpg" alt="">
+            <div class="razr__screen">
+              <span class="razr__time" data-phone-time>00:00</span>  <!-- время подставит скрипт -->
+              <span class="razr__icon">✉</span>
+              <span class="razr__label">1 новое</span>              <!-- ✏️ -->
+            </div>
+          </div>
+
+          <!-- Закрытый телефон: лежит сверху и «откидывается» при открытии -->
+          <div class="razr razr--closed">
+            <img src="motorola1.jpg" alt="">
+          </div>
+        </div>
+
+        <!-- ✏️ Текст уведомления -->
+        <div class="notify__msg">
+          <h2 class="notify__title" id="notify-title">Заявка в друзья отправлена!</h2>
+          <p class="notify__text">★ Tecna_5574 ★ скоро ответит</p>
+          <button class="aqua-btn aqua-btn--violet" type="button" data-close autofocus>OK</button>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- ============================================================
+       СКРИПТЫ (JavaScript) — оживляют страницу
+       ============================================================ -->
+  <script>
+    // Включено ли в системе «уменьшить движение» (тогда убираем лишнюю анимацию)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+    /* ---------- 1. Бегущая строка ----------
+       Делаем копию текста, чтобы строка шла по кругу без пустого места. */
+    const marqueeTrack = document.querySelector('.marquee__track');
+    const marqueeText  = marqueeTrack.querySelector('.marquee__text');
+    const marqueeCopy  = marqueeText.cloneNode(true);
+    marqueeCopy.setAttribute('aria-hidden', 'true'); // копию не читаем вслух дважды
+    marqueeTrack.append(marqueeCopy);
+
+
+    /* ---------- 2. Уведомление с телефоном Motorola RAZR V3 ---------- */
+    const friendBtn = document.getElementById('friend-btn');
+    const dialog    = document.getElementById('friend-dialog');
+    const notify    = document.getElementById('notify');
+
+    // Паузы в миллисекундах (1000 мс = 1 секунда)
+    const BUZZ_TIME  = reduceMotion ? 0 : 550;  // сколько телефон вибрирует перед тем, как раскрыться
+    const CLOSE_TIME = reduceMotion ? 0 : 750;  // сколько телефон складывается при закрытии
+
+    // Пишем на экране телефона текущее время, например 21:58
+    function setPhoneTime() {
+      const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      document.querySelectorAll('[data-phone-time]').forEach((el) => { el.textContent = time; });
+    }
+
+    function openNotify() {
+      setPhoneTime();
+      dialog.classList.remove('is-hiding');
+      notify.classList.add('is-closed', 'is-buzzing');   // телефон сложен и вибрирует
+      dialog.showModal();                                 // показываем окно
+      setTimeout(() => {
+        notify.classList.remove('is-buzzing', 'is-closed'); // и раскрываем телефон
+      }, BUZZ_TIME);
+    }
+
+    let isClosing = false;
+    function closeNotify() {
+      if (isClosing) return;
+      isClosing = true;
+      notify.classList.add('is-closed');                  // складываем телефон
+      setTimeout(() => {
+        dialog.classList.add('is-hiding');                // плавно растворяем окно
+        setTimeout(() => {
+          dialog.close();
+          dialog.classList.remove('is-hiding');
+          isClosing = false;
+        }, reduceMotion ? 0 : 200);
+      }, CLOSE_TIME);
+    }
+
+    friendBtn.addEventListener('click', openNotify);
+
+    // Кнопки OK и × (у них атрибут data-close) закрывают окно
+    dialog.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', closeNotify));
+
+    // Клик по тёмному фону вокруг окна тоже закрывает его
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeNotify();
+    });
+
+    // Клавиша Esc — закрываем красиво, с анимацией
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeNotify();
+    });
+
+
+    /* ---------- 3. Мини-плеер ---------- */
+    const player       = document.getElementById('player');
+    const playBtn      = document.getElementById('play-btn');
+    const audio        = document.getElementById('audio');
+    const timeEl       = document.getElementById('player-time');
+    const progressFill = document.getElementById('progress-fill');
+    const eqBars       = document.querySelectorAll('#eq span');
+
+    // Есть ли подключённый музыкальный файл (строка <source> внутри <audio>)
+    const hasMusic = audio.querySelector('source') !== null;
+
+    // Длина «понарошечного» трека в секундах — пока нет настоящего файла
+    const DEMO_DURATION = 213; // 3:33
+
+    let demoSeconds = 0;  // сколько «проиграло» в демо-режиме
+    let demoTimer   = null;
+    let eqTimer     = null;
+
+    // Превращает секунды в вид 01:05
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    // Обновляет время и полосу прогресса
+    function updateDisplay(current, duration) {
+      timeEl.textContent = formatTime(current);
+      progressFill.style.width = duration ? (current / duration) * 100 + '%' : '0%';
+    }
+
+    // Эквалайзер: каждые 140 мс столбики получают случайную высоту
+    function startEq() {
+      eqTimer = setInterval(() => {
+        eqBars.forEach((bar) => { bar.style.height = 15 + Math.random() * 85 + '%'; });
+      }, 140);
+    }
+
+    function stopEq() {
+      clearInterval(eqTimer);
+      eqBars.forEach((bar) => { bar.style.height = ''; }); // возвращаем высоту «в покое»
+    }
+
+    // Переключает внешний вид плеера: играет / на паузе
+    function setPlaying(isPlaying) {
+      player.classList.toggle('is-playing', isPlaying);
+      playBtn.setAttribute('aria-label', isPlaying ? 'Поставить на паузу' : 'Включить музыку');
+      if (isPlaying) startEq(); else stopEq();
+    }
+
+    playBtn.addEventListener('click', async () => {
+      const isPlaying = player.classList.contains('is-playing');
+
+      // Сейчас играет → ставим на паузу
+      if (isPlaying) {
+        audio.pause();
+        clearInterval(demoTimer);
+        setPlaying(false);
+        return;
+      }
+
+      // Сейчас пауза → включаем
+      if (hasMusic) {
+        try {
+          await audio.play();
+        } catch (error) {
+          console.warn('Не получилось включить музыку. Проверь имя файла в <source src="...">', error);
+          return;
+        }
+      } else {
+        // Демо-режим: просто считаем секунды
+        demoTimer = setInterval(() => {
+          demoSeconds = (demoSeconds + 1) % DEMO_DURATION;
+          updateDisplay(demoSeconds, DEMO_DURATION);
+        }, 1000);
+      }
+      setPlaying(true);
+    });
+
+    // Настоящий трек: обновляем время по мере проигрывания
+    audio.addEventListener('timeupdate', () => updateDisplay(audio.currentTime, audio.duration));
+
+    // Трек закончился — возвращаем кнопку «играть»
+    audio.addEventListener('ended', () => setPlaying(false));
+
+
+    /* ---------- 4. Шлейф из пиксельных звёздочек за курсором ----------
+       Работает только с мышкой (на телефонах курсора нет) и выключается,
+       если в системе включено «уменьшить движение».
+    */
+    const TRAIL_ENABLED  = true;  // ✏️ false — выключить шлейф совсем
+    const TRAIL_COLORS   = ['#c4ff3a', '#36d6ff', '#d9c2ff', '#ffffff', '#a855ff']; // ✏️ цвета звёздочек
+    const TRAIL_STEP     = 16;    // через сколько пикселей движения появляется новая звёздочка
+    const TRAIL_MAX      = 24;    // максимум звёздочек на экране одновременно
+
+    const hasMouse = window.matchMedia('(pointer: fine)').matches;
+
+    if (TRAIL_ENABLED && hasMouse && !reduceMotion) {
+      let lastX = -100;
+      let lastY = -100;
+      let liveStars = 0;
+
+      document.addEventListener('mousemove', (event) => {
+        const dx = event.clientX - lastX;
+        const dy = event.clientY - lastY;
+
+        // Мышка сдвинулась слишком мало или звёздочек уже много — пропускаем
+        if (dx * dx + dy * dy < TRAIL_STEP * TRAIL_STEP || liveStars >= TRAIL_MAX) return;
+
+        lastX = event.clientX;
+        lastY = event.clientY;
+
+        // Создаём звёздочку прямо под курсором
+        const star = document.createElement('span');
+        star.className = 'trail-star';
+        star.innerHTML = '<svg viewBox="0 0 7 7"><use href="#pixel-star"/></svg>';
+        star.style.left  = event.clientX + 'px';
+        star.style.top   = event.clientY + 'px';
+        star.style.color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
+        star.style.setProperty('--size', 7 + Math.round(Math.random() * 7) + 'px'); // размер 7–14px
+
+        document.body.append(star);
+        liveStars++;
+
+        // Когда анимация закончилась — удаляем звёздочку со страницы
+        star.addEventListener('animationend', () => {
+          star.remove();
+          liveStars--;
+        });
+      });
+    }
+
+
+    /* ---------- 5. Ретро-счётчик посетителей ----------
+       Настоящий общий счётчик требует сервера, поэтому здесь он
+       декоративный: к стартовому числу прибавляется количество
+       твоих посещений в этом браузере (они хранятся в localStorage).
+    */
+    const START_NUMBER = 1999; // ✏️ стартовое число (1999 — привет эпохе Y2K)
+    const DIGITS_COUNT = 6;    // сколько окошек-цифр показывать
+
+    let visits = 1;
+    try {
+      visits = Number(localStorage.getItem('tecna-visits') || 0) + 1;
+      localStorage.setItem('tecna-visits', String(visits));
+    } catch (error) {
+      // Если браузер запрещает localStorage — просто показываем стартовое число + 1
+    }
+
+    const total     = START_NUMBER + visits;
+    const counterEl = document.getElementById('counter');
+
+    // Превращаем число в строку с ведущими нулями (например 002000)
+    // и рисуем каждую цифру в отдельном «окошке»
+    counterEl.innerHTML = '';
+    for (const char of String(total).padStart(DIGITS_COUNT, '0')) {
+      const digit = document.createElement('span');
+      digit.className = 'digit';
+      digit.textContent = char;
+      counterEl.append(digit);
+    }
+    counterEl.setAttribute('aria-label', 'Вы посетитель номер ' + total);
+  </script>
+</body>
+</html>
